@@ -61,7 +61,7 @@
 
   function embedSrc(base) {
     var url = new URL(base, EMBED_ORIGIN);
-    url.searchParams.set("autoplay", "1");
+    url.searchParams.set("autoplay", "2");
     return url.toString();
   }
 
@@ -86,7 +86,6 @@
     iframe.src = embedSrc(embed);
     iframe.title = titleEl.textContent;
     iframe.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
-    iframe.setAttribute("allowfullscreen", "");
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     stage.replaceChildren(iframe);
 
