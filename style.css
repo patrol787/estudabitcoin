@@ -496,20 +496,58 @@ main {
   overflow: hidden;
 }
 
+.card-image.rumble-thumb.rumble-play {
+  display: block;
+}
+
 .card-image.rumble-thumb img {
   display: block;
 }
 
-.card-image.rumble-thumb .card-badge-rumble {
-  z-index: 1;
+a.card-image.rumble-play {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.card-image.rumble-play img {
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+a.card-image.rumble-play:hover img,
+a.card-image.rumble-play:focus-visible img {
+  opacity: 0.88;
+  transform: scale(1.02);
+}
+
+a.card-image.rumble-play:focus-visible {
+  outline: 2px solid var(--bitcoin-orange);
+  outline-offset: -2px;
+}
+
+.card-title a.rumble-play {
+  color: var(--text-primary);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.card-title a.rumble-play:hover,
+.card-title a.rumble-play:focus-visible {
+  color: var(--bitcoin-orange);
+}
+
+.card-title a.rumble-play:focus-visible {
+  outline: 2px solid var(--bitcoin-orange);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Short vertical (9:16). A 16:9 cover crop would cut the gold chart or the −82%.
    One column shows the 4:5 frame. Beside other cards it stays 16:9, contained,
-   so the row does not open a gap and the badge sits on the dark side margin. */
+   so the row does not open a gap. */
 .card-image.rumble-thumb.rumble-thumb-short {
   aspect-ratio: 4 / 5;
-  padding: 2.6rem 0.75rem 0.75rem;
+  padding: 0.5rem;
 }
 
 .card-image.rumble-thumb.rumble-thumb-short img {
@@ -526,21 +564,6 @@ main {
 
 .card-grid-start {
   align-items: start;
-}
-
-.card-badge-rumble {
-  background: #85c742;
-  color: #0d0d0d;
-}
-
-.btn-rumble {
-  background: #85c742;
-  color: #0d0d0d;
-}
-
-.btn-rumble:hover {
-  background: #9ad652;
-  color: #0d0d0d;
 }
 
 .card-badge {
@@ -570,6 +593,10 @@ main {
   font-size: 0.9rem;
   color: var(--text-muted);
   margin-bottom: 1rem;
+}
+
+.card:has(.rumble-play) .card-desc {
+  margin-bottom: 0;
 }
 
 .btn {
@@ -1308,6 +1335,134 @@ a.game-thumbnail-wrap:focus .game-thumbnail {
 
 .footer-disclaimer strong {
   color: var(--bitcoin-orange);
+}
+
+/* ----- Rumble modal (Conteúdo Original) ----- */
+body.rumble-modal-open {
+  overflow: hidden;
+}
+
+.rumble-modal[hidden] {
+  display: none;
+}
+
+.rumble-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.rumble-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 12, 0.72);
+}
+
+.rumble-modal-dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 960px, calc((min(88vh, 720px) - 3.5rem) * 16 / 9));
+  max-height: min(88vh, 720px);
+  background: var(--charcoal-light);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.rumble-modal-dialog.is-short {
+  width: min(92vw, calc((min(90vh, 760px) - 3.5rem) * 9 / 16));
+  max-height: min(90vh, 760px);
+}
+
+.rumble-modal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem 0.65rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rumble-modal-title {
+  flex: 1;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.rumble-modal-close {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rumble-modal-close:hover,
+.rumble-modal-close:focus-visible {
+  background: rgba(247, 147, 26, 0.15);
+  color: var(--bitcoin-orange);
+}
+
+.rumble-modal-close:focus-visible {
+  outline: 2px solid var(--bitcoin-orange);
+  outline-offset: 2px;
+}
+
+.rumble-modal-stage {
+  position: relative;
+  width: 100%;
+  background: #000;
+}
+
+.rumble-modal-dialog.is-wide .rumble-modal-stage {
+  aspect-ratio: 16 / 9;
+}
+
+.rumble-modal-dialog.is-short .rumble-modal-stage {
+  aspect-ratio: 9 / 16;
+}
+
+.rumble-modal-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .rumble-modal {
+    padding: 0.75rem;
+  }
+
+  .rumble-modal-dialog,
+  .rumble-modal-dialog.is-short {
+    width: min(94vw, 100%);
+    max-height: 88vh;
+  }
+
+  .rumble-modal-dialog.is-short {
+    width: min(94vw, calc((min(88vh, 640px) - 3.5rem) * 9 / 16));
+  }
+
+  .rumble-modal-title {
+    font-size: 0.85rem;
+  }
 }
 
 /* ----- Utility ----- */
