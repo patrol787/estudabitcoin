@@ -542,26 +542,6 @@ a.card-image.rumble-play:focus-visible {
   border-radius: 4px;
 }
 
-/* Short vertical (9:16). A 16:9 cover crop would cut the gold chart or the −82%.
-   One column shows the 4:5 frame. Beside other cards it stays 16:9, contained,
-   so the row does not open a gap. */
-.card-image.rumble-thumb.rumble-thumb-short {
-  aspect-ratio: 4 / 5;
-  padding: 0.5rem;
-}
-
-.card-image.rumble-thumb.rumble-thumb-short img {
-  object-fit: contain;
-  border-radius: 10px;
-}
-
-@media (min-width: 640px) {
-  .card-image.rumble-thumb.rumble-thumb-short {
-    aspect-ratio: 16 / 9;
-    padding: 0;
-  }
-}
-
 .card-grid-start {
   align-items: start;
 }
